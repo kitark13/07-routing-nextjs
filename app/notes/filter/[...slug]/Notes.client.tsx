@@ -12,7 +12,11 @@ import NoteForm from "@/components/NoteForm/NoteForm";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import { useDebounce } from "use-debounce";
 
-function NoteClient() {
+interface NoteClientProps {
+  category: string | undefined;
+}
+
+function NoteClient({ category }: NoteClientProps) {
   const [page, setPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -24,8 +28,8 @@ function NoteClient() {
   }
 
   const { data, isLoading } = useQuery<FetchNotesResponse>({
-    queryKey: ["notes", page, debouncedSearch],
-    queryFn: () => fetchNotes({ search: debouncedSearch, page, perPage: 12 }),
+    queryKey: ["notes", category, page, debouncedSearch],
+    queryFn: () => fetchNotes({ search: debouncedSearch, page, tag: category }),
     placeholderData: keepPreviousData,
   });
 

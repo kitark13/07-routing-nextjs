@@ -7,23 +7,25 @@ import { fetchNotes } from "@/lib/api";
 import NoteClient from "./Notes.client";
 
 interface NotesProps {
-  searchParams?: { page?: string; search?: string };
+  params: Promise<{ slug: string[] }>;
 }
 
-async function Notes({ searchParams }: NotesProps) {
+async function Notes({ params }: NotesProps) {
   //   const params = await searchParams;
-  const page = Number(searchParams?.page) || 1;
-  const search = searchParams?.search || "";
+  const page = 1;
+  const search = "";
+  const { slug } = await params;
+  const category = slug[0] === "all" ? undefined : slug[0];
 
   const queryClient = new QueryClient();
   await queryClient.prefetchQuery({
-    queryKey: ["notes", page, search],
-    queryFn: () => fetchNotes({ search, page }),
+    queryKey: ["notes", category, page, search],
+    queryFn: () => fetchNotes({ search, page, tag: category }),
   });
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <NoteClient />
+      <NoteClient category={category} />
     </HydrationBoundary>
   );
 }
