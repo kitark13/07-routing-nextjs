@@ -7,7 +7,7 @@ import { fetchNoteById } from "@/lib/api";
 import Modal from "@/components/Modal/Modal";
 import css from "./NotePreview.module.css";
 
-function NotePreview() {
+function NotePreviewClient() {
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
   const closeModal = () => router.back();
@@ -47,4 +47,4 @@ function NotePreview() {
   );
 }
 
-export default NotePreview;
+export default NotePreviewClient;
